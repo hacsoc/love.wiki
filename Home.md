@@ -2,7 +2,7 @@ Welcome to the CWRU Love wiki! This resource is for developers working on CWRU L
 
 ## Contributing
 
-If you want to contribute to CWRU Love, we'd love your help! You'll want to check the [Setup](Setup) page for pointers on getting your development environment up, and you'll definitely need to read and understand the [Git](Git) page.
+If you want to contribute to CWRU Love, we'd love your help! You'll want to check the [Setup](Setup) page for pointers on getting your development environment up, and you'll definitely need to read and understand the [Git](Git) page. Try to follow our [Guidelines](Guidelines) where possible.
 
 We try to contribute any general improvements and bug fixes back upstream to [Yelp's](https://github.com/Yelp/love) version, which this is based on.
 
