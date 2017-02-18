@@ -58,3 +58,12 @@ If upstream has new features (contributed by Yelp, us, or others) that we want, 
 *Again, you can push to `hacsoc` if you have access.*
 
 It's possible (although not likely right now) that the commit will conflict, since we do differ a bit from upstream. If that's the case, and you're confident that you know the differences and resolve it yourself, feel free to do so. Otherwise, you can escape the conflict with `git cherry-pick --abort` and (nicely) ask somebody (like Stephen) to do it for you.
+
+## Keep Up With Upstream
+
+To avoid conflicts, it's important to keep the differences between forks minimal. That means we ought to quickly cherry-pick things as they hit upstream master, even if they don't seem critical to function. You can always see the diff between forks like this:
+
+    $ git fetch --all
+    $ git diff yelp/master hacsoc/master
+
+If there are any differences that don't need to be there, then by all means submit a PR to eliminate the difference!  Staying close is key to benefiting from Yelp's continued development, as well as contributing our own improvements.
