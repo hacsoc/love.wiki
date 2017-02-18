@@ -5,7 +5,7 @@ Unfortunately, this is not a perfect world, and so we can't actually share a `ma
 - Some backend changes that have to do with how user importing works.
 - Some YAML changes (e.g. `departments.yaml`, version numbers, etc).
 
-As a result, contributing is not an easy story. In particular, any branch that is based on `Yelp/love@master` will bring in extra commits and changes that may overwrite our own. Any branch based on `hacsoc/love@master` will cause the same problems for `Yelp/love`. So here is the approach we're using to stay up-to-date with `Yelp/love`.
+As a result, contributing is not an easy story. Any branch that is based on `Yelp/love@master` will bring in a lot of extra commits from Yelp's history if we merge it directly into `hacsoc/love@master`. Any branch based on `hacsoc/love@master` will cause the same problems for `Yelp/love`. So, before you do any development, you need to decide ahead of time whether you think your contribution would be useful upstream, or if you think it is specific to CWRU Love.
 
 ## Recommended Repository Setup
 
@@ -19,7 +19,7 @@ All git commands in this article will assume you have this setup.
 
 ## Local-Only Changes
 
-If you're certain your change should only affect CWRU Love and has nothing to add upstream, then base it on `hacsoc/love@master`. From now on, all changes should have a PR, and should be approved by a member with write access. You can approve your own PR if you have write access and it's time sensitive, but try to get outside approval.
+If you're certain your change should only affect CWRU Love and has nothing to add upstream, then base it on `hacsoc/love@master`. All changes should have a PR, and should be approved by a member with write access. You can approve your own PR if you have write access and it's time sensitive, but try to get outside approval.
 
     $ git fetch --all
     $ git checkout -b your-feature-branch hacsoc/master
@@ -33,17 +33,17 @@ I prefer the "rebase and merge" style, because it eliminates merge commits and f
 
 ## Upstream Changes
 
-For changes which might go upstream, the process is a bit more involved. You want to base your branch on Yelp/love@master, and make your changes there. Once the PR is accepted, `git cherry-pick` each individual commit onto `hacsoc/love@master` (or, more accurately, a new branch based on `hacsoc/love@master` which you then PR as well).
+For changes which might go upstream, the process is a bit more involved. You want to base your branch on Yelp/love@master, and make your changes there. Once the PR is accepted upstream, we'll add it to our fork as well.
 
     $ git fetch --all
     $ git checkout -b your-feature-branch yelp/master
     # development
     $ git push -u origin your-feature-branch
-    # do PR
+    # do PR (upstream)
 
 *Again, note that you can push to `hacsoc` if you have access.*
 
-Once the PR is accepted, this only gets your changes merged into upstream. From there we need to get them into our own repo.  That is the following step.
+Once the PR is accepted, this only gets your changes merged into upstream. From there we need to get them into our own repo.  Keep reading for instructions on how to do that.
 
 ## Adding Changes from Upstream
 
@@ -56,3 +56,5 @@ If upstream has new features (contributed by Yelp, us, or others) that we want, 
     # do PR
 
 *Again, you can push to `hacsoc` if you have access.*
+
+It's possible (although not likely right now) that the commit will conflict, since we do differ a bit from upstream. If that's the case, and you're confident that you know the differences and resolve it yourself, feel free to do so. Otherwise, you can escape the conflict with `git cherry-pick --abort` and (nicely) ask somebody (like Stephen) to do it for you.
