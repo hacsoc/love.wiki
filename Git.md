@@ -12,6 +12,7 @@ As a result, contributing is not an easy story. Any branch that is based on `Yel
 You ought to have two remotes (three if you don't have push access to `hacsoc/love`)
 
 - `origin` pointing to your fork, if you don't have push access to `hacsoc/love`
+  - if you do have push access to `hacsoc/love`, that will be `origin`, and replace `hacsoc` with `origin` in further instructions
 - `hacsoc` pointing to `git@github.com:hacsoc/love.git`
 - `yelp` pointing to `git@github.com:Yelp/love.git`
 
@@ -19,7 +20,7 @@ All git commands in this article will assume you have this setup.
 
 ## Local-Only Changes
 
-If you're certain your change should only affect CWRU Love and has nothing to add upstream, then base it on `hacsoc/love@master`. All changes should have a PR, and should be approved by a member with write access. You can approve your own PR if you have write access and it's time sensitive, but try to get outside approval.
+If you're certain your change should only affect CWRU Love and has nothing to add upstream, then base it on `hacsoc/love@master`. All changes should have a PR, and should be approved by a member with write access. You can approve your own PR if you have write access and it's urgent, but generally don't do this. It's better to have multiple sets of eyes on the code.
 
     $ git fetch --all
     $ git checkout -b your-feature-branch hacsoc/master
@@ -29,7 +30,7 @@ If you're certain your change should only affect CWRU Love and has nothing to ad
 
 *Note that if you have push access, you can push to `hacsoc` instead of `origin`.*
 
-I prefer the "rebase and merge" style, because it eliminates merge commits and frequently makes the history more linear and logical (since master is constantly fast-forwarded).
+We prefer the "rebase and merge" style, because it eliminates merge commits and frequently makes the history more linear and logical (since master is constantly fast-forwarded).
 
 ## Upstream Changes
 
